@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Remote Desktop</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="login" class="overlay">
+    <form id="login-form">
+      <h1>Remote Desktop</h1>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit">Kết nối</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div id="toolbar">
+      <span id="status" class="badge">offline</span>
+      <span id="fps" class="badge">0 fps</span>
+      <span id="ping" class="badge">— ms</span>
+      <span class="spacer"></span>
+      <button id="btn-trackpad" type="button" class="tb">🖱 Trackpad</button>
+      <button id="btn-keyboard" type="button" class="tb">⌨ Bàn phím</button>
+      <button id="btn-paste" type="button" class="tb">📋 Paste</button>
+      <button id="btn-fullscreen" type="button" class="tb">⛶</button>
+      <button id="btn-disconnect" type="button" class="tb danger">✕</button>
+    </div>
+
+    <div id="modkeys">
+      <button class="mk" data-key="Escape">Esc</button>
+      <button class="mk" data-key="Tab">Tab</button>
+      <button class="mk modifier" data-key="Control">Ctrl</button>
+      <button class="mk modifier" data-key="Alt">Alt</button>
+      <button class="mk modifier" data-key="Shift">Shift</button>
+      <button class="mk modifier" data-key="Meta">Win</button>
+      <span class="mk-sep"></span>
+      <button class="mk" data-key="ArrowLeft">←</button>
+      <button class="mk" data-key="ArrowUp">↑</button>
+      <button class="mk" data-key="ArrowDown">↓</button>
+      <button class="mk" data-key="ArrowRight">→</button>
+      <span class="mk-sep"></span>
+      <button class="mk" data-key="Home">Home</button>
+      <button class="mk" data-key="End">End</button>
+      <button class="mk" data-key="PageUp">PgUp</button>
+      <button class="mk" data-key="PageDown">PgDn</button>
+      <span class="mk-sep"></span>
+      <button class="mk" data-key="F2">F2</button>
+      <button class="mk" data-key="F5">F5</button>
+      <button class="mk" data-key="F11">F11</button>
+      <button class="mk" data-key="Delete">Del</button>
+    </div>
+
+    <div id="screen-wrap">
+      <canvas id="screen" tabindex="0"></canvas>
+      <input id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <div id="trackpad-hint" hidden>
+        <p><strong>Trackpad mode</strong></p>
+        <p>Kéo ngón tay = di chuột<br/>Tap = click trái · Giữ = click phải<br/>2 ngón kéo = scroll</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/client.js"></script>
+</body>
+</html>
